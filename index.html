@@ -192,12 +192,17 @@
       </div>
 
       <!-- กล่องแจ้งเตือนกรณีเชื่อมต่อ LINE ไม่สำเร็จ -->
-      <div id="lineWarningCard" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 mb-6 flex items-start gap-3 shadow-sm">
-        <span class="text-xl leading-none mt-0.5">⚠️</span>
-        <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
-          <p class="font-bold" data-i18n="lineWarningTitle">ยังไม่ได้เชื่อมต่อบัญชี LINE</p>
-          <p class="text-amber-800 mt-0.5" data-i18n="lineWarningDesc">กรุณาเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ</p>
+      <div id="lineWarningCard" class="hidden bg-rose-50 border-2 border-rose-300 rounded-2xl p-3.5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-xl leading-none mt-0.5">⚠️</span>
+          <div class="text-xs sm:text-sm text-rose-900 leading-relaxed">
+            <p class="font-bold" data-i18n="lineWarningTitle">ยังไม่ได้เชื่อมต่อบัญชี LINE</p>
+            <p class="text-rose-800 mt-0.5" data-i18n="lineWarningDesc">กรุณาล็อคอิน LINE หรือเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ</p>
+          </div>
         </div>
+        <button type="button" onclick="openLineLoginOrLiff()" class="bg-[#06C755] hover:bg-[#05b34c] active:scale-95 text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl shadow-sm transition flex-shrink-0 cursor-pointer" data-i18n="btnLineLogin">
+          ล็อคอิน LINE
+        </button>
       </div>
 
       <form id="preorderForm" class="space-y-6">
@@ -405,7 +410,8 @@
         lineLoginSuccess: "เข้าสู่ระบบผ่าน LINE สำเร็จ",
         lineConnected: "เชื่อมต่อแล้ว",
         lineWarningTitle: "ยังไม่ได้เชื่อมต่อบัญชี LINE",
-        lineWarningDesc: "กรุณาเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ",
+        lineWarningDesc: "กรุณาล็อคอิน LINE หรือเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ",
+        btnLineLogin: "ล็อคอิน LINE",
         secCustomer: "ข้อมูลผู้สั่งจอง",
         labelEmpId: "Employee code (รหัสพนักงาน) *",
         phEmpId: "ตัวอย่าง: 91267",
@@ -465,7 +471,11 @@
         swalSuccessTitle: "สั่งจองสำเร็จ!",
         swalErrorTitle: "แจ้งเตือน",
         swalConnErrorTitle: "เชื่อมต่อล้มเหลว",
-        swalConnErrorText: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้"
+        swalConnErrorText: "ไม่สามารถเชื่อมต่อเซิร์ฟเวอร์ได้",
+        swalLineLoginTitle: "กรุณาล็อคอิน LINE",
+        swalLineLoginText: "ไม่พบข้อมูลบัญชี LINE ของคุณ<br>กรุณาล็อคอินไลน์ก่อนทำรายการสั่งจองค่ะ",
+        swalLineLoginBtn: "เข้าสู่ระบบ LINE",
+        swalLiffLoadingText: "กำลังเชื่อมต่อบัญชี LINE กรุณารอสักครู่แล้วกดยืนยันอีกครั้งค่ะ"
       },
       en: {
         pageTitle: "MTL Christmas Celebration 2026 - The Gift of Happiness | Pre-order System",
@@ -484,7 +494,8 @@
         lineLoginSuccess: "LINE Login Successful",
         lineConnected: "Connected",
         lineWarningTitle: "LINE account not connected",
-        lineWarningDesc: "Please open this form via the LINE app link to receive your e-Ticket automatically in LINE chat.",
+        lineWarningDesc: "Please log in with LINE or open this form via the LINE app link to receive your e-Ticket automatically in LINE chat.",
+        btnLineLogin: "Login with LINE",
         secCustomer: "Employee Information",
         labelEmpId: "Employee Code *",
         phEmpId: "e.g. 91267",
@@ -544,7 +555,11 @@
         swalSuccessTitle: "Order Successful!",
         swalErrorTitle: "Notice",
         swalConnErrorTitle: "Connection Failed",
-        swalConnErrorText: "Could not connect to the server."
+        swalConnErrorText: "Could not connect to the server.",
+        swalLineLoginTitle: "Please Log in with LINE",
+        swalLineLoginText: "Your LINE account could not be detected.<br>Please log in with LINE before placing an order.",
+        swalLineLoginBtn: "Log in with LINE",
+        swalLiffLoadingText: "Connecting to LINE, please wait a moment and try again."
       },
       ja: {
         pageTitle: "MTL クリスマスセレブレーション 2026 - The Gift of Happiness | 事前予約システム",
@@ -563,7 +578,8 @@
         lineLoginSuccess: "LINEログイン完了",
         lineConnected: "連携中",
         lineWarningTitle: "LINEアカウントと未連携です",
-        lineWarningDesc: "LINEアプリ内のリンクから開いていただくと、チャットでe-Ticketを受け取ることができます。",
+        lineWarningDesc: "LINEログインを行うか、LINEアプリ内のリンクから開いていただくと、チャットでe-Ticketを受け取ることができます。",
+        btnLineLogin: "LINEでログイン",
         secCustomer: "ご注文者情報",
         labelEmpId: "社員番号 (Employee code) *",
         phEmpId: "例: 91267",
@@ -623,7 +639,11 @@
         swalSuccessTitle: "予約が完了しました！",
         swalErrorTitle: "お知らせ",
         swalConnErrorTitle: "通信エラー",
-        swalConnErrorText: "サーバーに接続できませんでした。"
+        swalConnErrorText: "サーバーに接続できませんでした。",
+        swalLineLoginTitle: "LINEにログインしてください",
+        swalLineLoginText: "LINEアカウント情報を取得できませんでした。<br>ご注文の前にLINEへログインしてください。",
+        swalLineLoginBtn: "LINEにログイン",
+        swalLiffLoadingText: "LINEに接続中です。しばらく待ってからもう一度お試しください。"
       }
     };
 
@@ -635,6 +655,8 @@
     let selectedQuantities = {};
     let compressedSlipBase64 = "";
     let isPreorderClosed = false;
+    let isLiffChecking = true;
+    let isLiffInitialized = false;
 
     function t(key, ...args) {
       const dict = translations[currentLang] || translations.th;
@@ -825,11 +847,62 @@
       }
     });
 
-    async function initLiff() {
-      if (!LIFF_ID || isPreorderClosed || typeof liff === 'undefined') return;
+    function showLineLoginWarningCard(show) {
+      const warningCard = document.getElementById('lineWarningCard');
+      const profileCard = document.getElementById('lineProfileCard');
+      if (show) {
+        if (warningCard) warningCard.classList.remove('hidden');
+        if (profileCard) profileCard.classList.add('hidden');
+      } else {
+        if (warningCard) warningCard.classList.add('hidden');
+      }
+    }
+
+    async function promptLineLoginAlert() {
+      const res = await Swal.fire({
+        icon: 'warning',
+        title: t('swalLineLoginTitle'),
+        html: t('swalLineLoginText'),
+        confirmButtonText: t('swalLineLoginBtn'),
+        showCancelButton: true,
+        cancelButtonText: t('swalCancelBtn'),
+        confirmButtonColor: '#06C755',
+        cancelButtonColor: '#64748b'
+      });
+      if (res.isConfirmed) {
+        openLineLoginOrLiff();
+      }
+    }
+
+    function openLineLoginOrLiff() {
+      try {
+        if (typeof liff !== 'undefined' && isLiffInitialized && !liff.isLoggedIn()) {
+          liff.login({ redirectUri: window.location.href });
+          return;
+        }
+      } catch (e) {
+        console.error("LIFF login redirect error:", e);
+      }
+      window.location.href = `https://liff.line.me/${LIFF_ID}`;
+    }
+
+    async function initLiff(showAlertOnFail = true) {
+      if (!LIFF_ID || isPreorderClosed || typeof liff === 'undefined') {
+        isLiffChecking = false;
+        if (!isPreorderClosed && typeof liff === 'undefined') {
+          showLineLoginWarningCard(true);
+          if (showAlertOnFail) await promptLineLoginAlert();
+        }
+        return;
+      }
+
+      isLiffChecking = true;
       try {
         await liff.init({ liffId: LIFF_ID, withLoginOnExternalBrowser: true });
+        isLiffInitialized = true;
+
         if (!liff.isLoggedIn()) {
+          showLineLoginWarningCard(true);
           liff.login({ redirectUri: window.location.href });
           return;
         }
@@ -855,8 +928,7 @@
           const lineInput = document.getElementById('lineUserId');
           if (lineInput) lineInput.value = uid;
 
-          const warningCard = document.getElementById('lineWarningCard');
-          if (warningCard) warningCard.classList.add('hidden');
+          showLineLoginWarningCard(false);
 
           const profileCard = document.getElementById('lineProfileCard');
           if (profileCard) {
@@ -869,8 +941,8 @@
             }
           }
         } else {
-          const warningCard = document.getElementById('lineWarningCard');
-          if (warningCard) warningCard.classList.remove('hidden');
+          showLineLoginWarningCard(true);
+          if (showAlertOnFail) await promptLineLoginAlert();
         }
 
         loadUserInfo();
@@ -878,8 +950,10 @@
 
       } catch (err) {
         console.error("LIFF Init error", err);
-        const warningCard = document.getElementById('lineWarningCard');
-        if (warningCard) warningCard.classList.remove('hidden');
+        showLineLoginWarningCard(true);
+        if (showAlertOnFail) await promptLineLoginAlert();
+      } finally {
+        isLiffChecking = false;
       }
     }
 
@@ -1251,6 +1325,22 @@
         
         if (checkDeadline()) return;
 
+        if (isLiffChecking) {
+          Swal.fire(t('swalErrorTitle'), t('swalLiffLoadingText'), 'info');
+          return;
+        }
+
+        if (!lineUserId && typeof liff !== 'undefined') {
+          await initLiff(false);
+        }
+
+        const activeLineUserId = (lineUserId || document.getElementById('lineUserId').value || '').trim();
+        if (!activeLineUserId) {
+          showLineLoginWarningCard(true);
+          await promptLineLoginAlert();
+          return;
+        }
+
         const total = calculateTotal();
         if (total === 0) {
           Swal.fire(t('swalNoItemTitle'), t('swalNoItemText'), 'warning');
@@ -1295,10 +1385,6 @@
           return;
         }
 
-        if (!lineUserId && typeof liff !== 'undefined') {
-          await initLiff();
-        }
-
         let itemsBullet = [];
         let itemsDetail = [];
 
@@ -1330,7 +1416,7 @@
           payment_date: payDate,
           payment_time: payTime,
           slip_image_url: compressedSlipBase64,
-          line_user_id: (lineUserId || document.getElementById('lineUserId').value || '').trim()
+          line_user_id: activeLineUserId
         };
 
         const submitBtn = document.getElementById('submitBtn');
@@ -1365,7 +1451,7 @@
       applyLanguageUI();
       if (checkDeadline()) return;
 
-      initLiff();
+      initLiff(true);
       loadProducts();
       loadUserInfo();
     });
