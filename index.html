@@ -44,7 +44,6 @@
       background: radial-gradient(circle at 50% 20%, #c21829 0%, #8b0e1b 50%, #4a070f 100%);
     }
 
-    /* สไตล์กล่องสลับภาษาแบบโมเดิร์น */
     .lang-switcher-container {
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(12px);
@@ -72,14 +71,12 @@
 </head>
 <body class="bg-slate-50 min-h-screen text-slate-800 flex flex-col justify-between">
 
-  <!-- 🚫 หน้าจอแจ้งปิดรับพรีออเดอร์แบบเต็มจอ (จะแสดงเมื่อเลยเวลา) -->
+  <!-- หน้าจอแจ้งปิดรับพรีออเดอร์แบบเต็มจอ -->
   <div id="closedScreen" class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex flex-col items-center justify-center p-6 text-center text-white">
     <div class="max-w-md w-full bg-slate-900 border-2 border-rose-600/60 p-6 sm:p-8 rounded-3xl shadow-2xl space-y-6">
-      
       <div class="w-20 h-20 bg-rose-950/80 border border-rose-500/50 rounded-full flex items-center justify-center mx-auto text-4xl shadow-lg">
         ⛔
       </div>
-
       <div class="space-y-2">
         <span class="inline-block bg-rose-600/30 text-rose-300 border border-rose-500/40 text-xs px-3 py-1 rounded-full font-medium" data-i18n="closedBadge">
           PRE-ORDER CLOSED
@@ -93,11 +90,9 @@
           ตั้งแต่วันที่ 20 ธันวาคม 2026 เวลา 00:00 น. เป็นต้นไป
         </p>
       </div>
-
       <div class="p-3.5 bg-slate-800/80 rounded-2xl border border-slate-700 text-xs text-slate-400" data-i18n="closedNotice">
         หากท่านได้สั่งซื้อและโอนเงินแล้ว ระบบได้บันทึกออเดอร์ของท่านเรียบร้อยแล้วค่ะ สามารถตรวจสอบตั๋วในแชท LINE ได้ตามปกติ
       </div>
-
       <button type="button" onclick="closeAppWindow()" 
         class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-700 hover:to-rose-800 active:scale-95 text-white font-semibold py-3 rounded-xl shadow-lg shadow-red-600/30 transition text-sm" data-i18n="btnCloseWindow">
         ปิดหน้าต่างนี้
@@ -107,13 +102,11 @@
 
   <!-- โครงสร้างเว็บปกติ -->
   <div id="mainWebsite">
-    <!-- Header: แบบฟอร์มพรีออเดอร์สินค้าล่วงหน้า -->
     <header class="christmas-bg text-white pt-3 pb-8 px-3 sm:px-4 shadow-xl relative overflow-hidden">
       <div class="absolute inset-0 opacity-15 pointer-events-none bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
 
       <div class="max-w-3xl mx-auto flex flex-col relative z-10">
-        
-        <!-- 🌐 แถบสลับภาษาดีไซน์โมเดิร์น (มุมขวาบน) -->
+        <!-- แถบสลับภาษา -->
         <div class="flex justify-end items-center mb-3">
           <div class="lang-switcher-container inline-flex items-center p-1 rounded-full gap-0.5" role="group" aria-label="Language Selector">
             <button type="button" onclick="setLanguage('th')" id="lang-btn-th" class="lang-pill active flex items-center gap-1.5 px-3 py-1 rounded-full text-xs transition duration-150">
@@ -131,16 +124,12 @@
           </div>
         </div>
 
-        <!-- แถบด้านบน: โลโก้ + แบนเนอร์ -->
+        <!-- โลโก้ + แบนเนอร์ -->
         <div class="w-full flex flex-row items-center justify-center gap-2.5 sm:gap-4 mb-3.5">
-          
-          <!-- โลโก้ -->
           <div class="transition-transform duration-300 hover:scale-105 flex-shrink-0">
             <img src="./christmas-logo.png" alt="MTL Christmas Celebration 2026 - The Gift of Happiness" 
                  class="h-20 sm:h-28 md:h-32 w-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.45)] filter">
           </div>
-
-          <!-- แบนเนอร์ -->
           <div class="inline-flex flex-col justify-center items-center bg-amber-400/20 backdrop-blur-md text-amber-200 px-4 sm:px-8 py-3.5 sm:py-5 md:py-6 rounded-2xl sm:rounded-3xl border border-amber-300/30 shadow-md flex-shrink-0 leading-tight text-center">
             <div class="font-extrabold text-sm sm:text-xl md:text-2xl tracking-tight sm:tracking-normal drop-shadow-sm">
               MTL Christmas Celebration 2026
@@ -149,10 +138,9 @@
               The Gift of Happiness
             </div>
           </div>
-
         </div>
 
-        <!-- ข้อความหัวข้อตรงกลาง -->
+        <!-- หัวข้อ -->
         <div class="w-full text-center mt-1">
           <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow-sm" data-i18n="formTitle">
             แบบฟอร์มพรีออเดอร์สินค้าล่วงหน้า
@@ -164,16 +152,14 @@
             งานเลี้ยงสังสรรค์พนักงานประจำปี 2026
           </p>
         </div>
-
       </div>
     </header>
     
     <main class="max-w-2xl mx-auto px-4 mt-6 mb-16">
 
-      <!-- 🔥 กล่องข้อความแจ้งเตือนวันเดดไลน์ 🔥 -->
+      <!-- กล่องข้อความแจ้งเตือนวันเดดไลน์ -->
       <div id="deadlineContainer" class="mb-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white shadow-lg border-2 border-red-500 text-center relative overflow-hidden">
         <div class="relative z-10 flex flex-col items-center justify-center space-y-2">
-          
           <div class="text-base sm:text-lg font-bold drop-shadow leading-snug">
             <div class="flex items-center justify-center gap-1.5">
               <span class="text-xl animate-pulse">⏰</span>
@@ -183,16 +169,13 @@
               วันเสาร์ที่ 19 ธันวาคม 2026 เวลา 23:59น.
             </div>
           </div>
-
           <div class="w-20 h-px bg-rose-400/40"></div>
-
           <div class="text-xs sm:text-sm text-rose-100 font-medium tracking-wide leading-tight opacity-90">
             <div data-i18n="deadlineSubTitle">Pre-Order Deadlines:</div>
             <div class="text-rose-200 font-semibold mt-0.5" data-i18n="deadlineTimeSub">
               Saturday, 19-Dec-26 at 11:59pm
             </div>
           </div>
-
         </div>
       </div>
 
@@ -283,7 +266,7 @@
             </div>
           </div>
 
-          <!-- 📋 ใบสรุปรายการสินค้า -->
+          <!-- ใบสรุปรายการสินค้า -->
           <div id="orderSummaryContainer" class="hidden mt-6 bg-slate-50 rounded-2xl p-4 border border-slate-200">
             <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/80">
               <span class="font-bold text-sm sm:text-base text-slate-800 flex items-center gap-1.5">
@@ -325,7 +308,7 @@
           </div>
         </section>
 
-        <!-- 3. ส่วนแสดง QR Code ชำระเงิน -->
+        <!-- 3. QR Code ชำระเงิน -->
         <section class="bg-white p-5 sm:p-6 rounded-2xl shadow-sm border border-slate-200 text-center">
           <h2 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4 flex items-center justify-center gap-2">
             <span>📲</span> <span data-i18n="secPayment">สแกน QR Code เพื่อชำระเงิน</span>
@@ -402,12 +385,8 @@
     const N8N_WEBHOOK_URL = 'https://n8n.srv1711182.hstgr.cloud/webhook/mtl2026-preoder';
     const PRODUCT_API_URL = "https://script.google.com/macros/s/AKfycbxRbDb1QzTHtrIJAyD68n5OBbuPz66FvDGPtSL3rviPU3mEO9_uanWZEWGjl4IOlV5j7g/exec";
 
-    // 🕒 วันเดดไลน์: 20 ธันวาคม 2026 เวลา 00:00:00 น.
     const DEADLINE_DATE = new Date('2026-12-20T00:00:00+07:00');
 
-    // ==========================================
-    // 🌐 DICTIONARY / ระบบแปลภาษา 3 ภาษา
-    // ==========================================
     const translations = {
       th: {
         pageTitle: "MTL Christmas Celebration 2026 - The Gift of Happiness | ระบบพรีออเดอร์สินค้า",
@@ -666,7 +645,6 @@
       return val;
     }
 
-    // 🌟 ดึงชื่อสินค้าตามภาษาที่เลือก
     function getProductLocalizedName(product) {
       if (!product) return '';
       if (currentLang === 'en') {
@@ -969,7 +947,6 @@
       });
     }
 
-    // 🖱️ ปุ่มเลื่อนหมวดหมู่ด้วยปุ่มซ้าย-ขวาบนจอคอมพิวเตอร์
     const tabScrollLeftBtn = document.getElementById('tabScrollLeft');
     const tabScrollRightBtn = document.getElementById('tabScrollRight');
     const categoryTabsContainer = document.getElementById('categoryTabs');
@@ -986,7 +963,6 @@
       });
     }
 
-    // 🔍 แตะที่ภาพ QR Code เพื่อดูภาพขยาย
     const qrTrigger = document.getElementById('qrTrigger');
     if (qrTrigger) {
       qrTrigger.addEventListener('click', () => {
@@ -1227,7 +1203,6 @@
       return total;
     }
 
-    // สลิปโอนเงิน
     const slipFileInput = document.getElementById('slipFile');
     if (slipFileInput) {
       slipFileInput.addEventListener('change', function(e) {
@@ -1269,7 +1244,6 @@
       });
     }
 
-    // Submit คำสั่งซื้อ
     const form = document.getElementById('preorderForm');
     if (form) {
       form.addEventListener('submit', async (e) => {
@@ -1321,13 +1295,12 @@
           return;
         }
 
-        // ลองเชื่อมต่อ LIFF อีกครั้งหาก lineUserId ยังว่าง
         if (!lineUserId && typeof liff !== 'undefined') {
           await initLiff();
         }
 
         let itemsBullet = [];
-        let itemsDetail = []; // เก็บ Array ของสินค้าแยกแต่ละรายการ
+        let itemsDetail = [];
 
         for (const [name, qty] of Object.entries(selectedQuantities)) {
           if (qty > 0) {
@@ -1337,7 +1310,6 @@
     
             itemsBullet.push(`• ${name} x ${qty} ${unitName}`);
     
-            // บันทึกแยกรายชิ้น
             itemsDetail.push({
               product_name: name,
               quantity: Number(qty),
@@ -1353,7 +1325,7 @@
           full_name: document.getElementById('fullName').value.trim(),
           department: document.getElementById('department').value.trim(),
           order_items: itemsBullet.join('\n'),
-          items_detail: itemsDetail, // 👈 ส่งรายการแยกชิ้นไปด้วย
+          items_detail: itemsDetail,
           total_amount: total,
           payment_date: payDate,
           payment_time: payTime,
@@ -1389,7 +1361,6 @@
       });
     }
 
-    // เริ่มต้นระบบ
     window.addEventListener('DOMContentLoaded', () => {
       applyLanguageUI();
       if (checkDeadline()) return;
