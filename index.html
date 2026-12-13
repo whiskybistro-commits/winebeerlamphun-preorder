@@ -1,4 +1,4 @@
-  <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="th">
 <head>
   <meta charset="UTF-8">
@@ -206,6 +206,15 @@
           </div>
         </div>
         <span class="text-xs bg-emerald-200 text-emerald-800 px-2.5 py-1 rounded-lg font-medium" data-i18n="lineConnected">เชื่อมต่อแล้ว</span>
+      </div>
+
+      <!-- กล่องแจ้งเตือนกรณีเชื่อมต่อ LINE ไม่สำเร็จ -->
+      <div id="lineWarningCard" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-3.5 mb-6 flex items-start gap-3 shadow-sm">
+        <span class="text-xl leading-none mt-0.5">⚠️</span>
+        <div class="text-xs sm:text-sm text-amber-900 leading-relaxed">
+          <p class="font-bold" data-i18n="lineWarningTitle">ยังไม่ได้เชื่อมต่อบัญชี LINE</p>
+          <p class="text-amber-800 mt-0.5" data-i18n="lineWarningDesc">กรุณาเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ</p>
+        </div>
       </div>
 
       <form id="preorderForm" class="space-y-6">
@@ -416,6 +425,8 @@
         deadlineTimeSub: "Saturday, 19-Dec-26 at 11:59pm",
         lineLoginSuccess: "เข้าสู่ระบบผ่าน LINE สำเร็จ",
         lineConnected: "เชื่อมต่อแล้ว",
+        lineWarningTitle: "ยังไม่ได้เชื่อมต่อบัญชี LINE",
+        lineWarningDesc: "กรุณาเปิดแบบฟอร์มผ่านลิงก์ในแอป LINE เพื่อรับตั๋ว e-Ticket ทางแชทโดยอัตโนมัติค่ะ",
         secCustomer: "ข้อมูลผู้สั่งจอง",
         labelEmpId: "Employee code (รหัสพนักงาน) *",
         phEmpId: "ตัวอย่าง: 91267",
@@ -493,6 +504,8 @@
         deadlineTimeSub: "Saturday, 19-Dec-26 at 11:59pm",
         lineLoginSuccess: "LINE Login Successful",
         lineConnected: "Connected",
+        lineWarningTitle: "LINE account not connected",
+        lineWarningDesc: "Please open this form via the LINE app link to receive your e-Ticket automatically in LINE chat.",
         secCustomer: "Employee Information",
         labelEmpId: "Employee Code *",
         phEmpId: "e.g. 91267",
@@ -570,6 +583,8 @@
         deadlineTimeSub: "Saturday, 19-Dec-26 at 11:59pm",
         lineLoginSuccess: "LINEログイン完了",
         lineConnected: "連携中",
+        lineWarningTitle: "LINEアカウントと未連携です",
+        lineWarningDesc: "LINEアプリ内のリンクから開いていただくと、チャットでe-Ticketを受け取ることができます。",
         secCustomer: "ご注文者情報",
         labelEmpId: "社員番号 (Employee code) *",
         phEmpId: "例: 91267",
@@ -833,27 +848,51 @@
     });
 
     async function initLiff() {
-      if (!LIFF_ID || isPreorderClosed) return;
+      if (!LIFF_ID || isPreorderClosed || typeof liff === 'undefined') return;
       try {
-        await liff.init({ liffId: LIFF_ID, withLoginOnExternalBrowser: false });
-        if (!liff.isLoggedIn()) { 
-          liff.login(); 
-          return; 
+        await liff.init({ liffId: LIFF_ID, withLoginOnExternalBrowser: true });
+        if (!liff.isLoggedIn()) {
+          liff.login({ redirectUri: window.location.href });
+          return;
         }
-        const profile = await liff.getProfile();
-        lineUserId = profile.userId;
-        const lineInput = document.getElementById('lineUserId');
-        if (lineInput) lineInput.value = profile.userId;
 
-        const profileCard = document.getElementById('lineProfileCard');
-        if (profileCard) {
-          profileCard.classList.remove('hidden');
-          const nameEl = document.getElementById('userName');
-          if (nameEl) nameEl.innerText = profile.displayName || 'LINE User';
-          if (profile.pictureUrl) {
-            const picEl = document.getElementById('userPicture');
-            if (picEl) picEl.src = profile.pictureUrl;
+        let uid = "";
+        let displayName = "LINE User";
+        let pictureUrl = "";
+
+        try {
+          const profile = await liff.getProfile();
+          uid = profile.userId || "";
+          displayName = profile.displayName || "LINE User";
+          pictureUrl = profile.pictureUrl || "";
+        } catch (profileErr) {
+          console.warn("liff.getProfile() failed, trying fallback:", profileErr);
+          const context = typeof liff.getContext === 'function' ? liff.getContext() : null;
+          const idToken = typeof liff.getDecodedIDToken === 'function' ? liff.getDecodedIDToken() : null;
+          uid = (context && context.userId) || (idToken && idToken.sub) || "";
+        }
+
+        if (uid) {
+          lineUserId = uid;
+          const lineInput = document.getElementById('lineUserId');
+          if (lineInput) lineInput.value = uid;
+
+          const warningCard = document.getElementById('lineWarningCard');
+          if (warningCard) warningCard.classList.add('hidden');
+
+          const profileCard = document.getElementById('lineProfileCard');
+          if (profileCard) {
+            profileCard.classList.remove('hidden');
+            const nameEl = document.getElementById('userName');
+            if (nameEl) nameEl.innerText = displayName;
+            if (pictureUrl) {
+              const picEl = document.getElementById('userPicture');
+              if (picEl) picEl.src = pictureUrl;
+            }
           }
+        } else {
+          const warningCard = document.getElementById('lineWarningCard');
+          if (warningCard) warningCard.classList.remove('hidden');
         }
 
         loadUserInfo();
@@ -861,6 +900,8 @@
 
       } catch (err) {
         console.error("LIFF Init error", err);
+        const warningCard = document.getElementById('lineWarningCard');
+        if (warningCard) warningCard.classList.remove('hidden');
       }
     }
 
@@ -1280,6 +1321,11 @@
           return;
         }
 
+        // ลองเชื่อมต่อ LIFF อีกครั้งหาก lineUserId ยังว่าง
+        if (!lineUserId && typeof liff !== 'undefined') {
+          await initLiff();
+        }
+
         let itemsBullet = [];
         let itemsDetail = []; // เก็บ Array ของสินค้าแยกแต่ละรายการ
 
@@ -1287,7 +1333,7 @@
           if (qty > 0) {
             const product = allProducts.find(p => p.name === name);
             const unitName = product?.unit || 'ชิ้น';
-          const price = product?.price || 0;
+            const price = product?.price || 0;
     
             itemsBullet.push(`• ${name} x ${qty} ${unitName}`);
     
@@ -1312,12 +1358,12 @@
           payment_date: payDate,
           payment_time: payTime,
           slip_image_url: compressedSlipBase64,
-          line_user_id: lineUserId || document.getElementById('lineUserId').value || ''
+          line_user_id: (lineUserId || document.getElementById('lineUserId').value || '').trim()
         };
 
         const submitBtn = document.getElementById('submitBtn');
         submitBtn.disabled = true;
-        submitBtn.innerText = t('submitting');
+        submitBtn.innerHTML = `<span>${t('submitting')}</span>`;
 
         try {
           const response = await fetch(N8N_WEBHOOK_URL, {
@@ -1338,7 +1384,7 @@
           Swal.fire(t('swalConnErrorTitle'), t('swalConnErrorText'), 'error');
         } finally {
           submitBtn.disabled = false;
-          submitBtn.innerText = t('btnSubmit');
+          submitBtn.innerHTML = `<span data-i18n="btnSubmit">${t('btnSubmit')}</span>`;
         }
       });
     }
