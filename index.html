@@ -1455,7 +1455,11 @@
             Swal.fire(t('swalErrorTitle'), result.message || 'Error occurred', 'error');
           }
         } catch (err) {
-          Swal.fire(t('swalConnErrorTitle'), t('swalConnErrorText'), 'error');
+          Swal.fire(
+            t('swalConnErrorTitle'),
+            `${t('swalConnErrorText')}<br><br><small style="color:#e11d48">สาเหตุ: ${err.message}<br>ส่งไปที่: ${N8N_WEBHOOK_URL}</small>`,
+            'error'
+          );
         } finally {
           // ปลดล็อกปุ่มเฉพาะกรณียังส่งไม่สำเร็จ (เช่น กรอกไม่ครบ, กดยกเลิก Popup, หรือเน็ตหลุด)
           if (!orderSubmittedSuccessfully) {
