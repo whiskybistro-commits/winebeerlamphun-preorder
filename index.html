@@ -1318,112 +1318,121 @@
       });
     }
 
+    let isSubmitting = false;
+
     const form = document.getElementById('preorderForm');
     if (form) {
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        
-        if (checkDeadline()) return;
 
-        if (isLiffChecking) {
-          Swal.fire(t('swalErrorTitle'), t('swalLiffLoadingText'), 'info');
-          return;
-        }
-
-        if (!lineUserId && typeof liff !== 'undefined') {
-          await initLiff(false);
-        }
-
-        const activeLineUserId = (lineUserId || document.getElementById('lineUserId').value || '').trim();
-        if (!activeLineUserId) {
-          showLineLoginWarningCard(true);
-          await promptLineLoginAlert();
-          return;
-        }
-
-        const total = calculateTotal();
-        if (total === 0) {
-          Swal.fire(t('swalNoItemTitle'), t('swalNoItemText'), 'warning');
-          return;
-        }
-
-        const payDate = document.getElementById('payDate').value.trim();
-        const payTime = document.getElementById('payTime').value.trim();
-        if (!payDate || !payTime || !compressedSlipBase64) {
-          Swal.fire(t('swalIncompleteTitle'), t('swalIncompleteText'), 'warning');
-          return;
-        }
-
-        const confirmOrder = await Swal.fire({
-          icon: 'warning',
-          title: t('swalConfirmOrderTitle'),
-          html: `
-            <div class="text-left text-sm leading-relaxed space-y-2.5 mt-2">
-              <p class="font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
-                ${t('swalConfirmOrderSub')}
-              </p>
-              
-              <div class="bg-amber-50/90 p-3 rounded-xl border border-amber-200 text-xs text-slate-700 space-y-1.5">
-                <p>${t('swalConfirmAdd')}</p>
-                <p>${t('swalConfirmReduce')}</p>
-              </div>
-
-              <div class="text-center font-bold text-base text-slate-800 pt-1">
-                ${t('swalConfirmTotal')} <span class="text-red-600 text-xl font-black">${total.toLocaleString()} ${t('currency')}</span>
-              </div>
-            </div>
-          `,
-          showCancelButton: true,
-          confirmButtonText: t('swalSubmitOrder'),
-          cancelButtonText: t('swalBackToCheck'),
-          confirmButtonColor: '#dc2626',
-          cancelButtonColor: '#64748b',
-          reverseButtons: true
-        });
-
-        if (!confirmOrder.isConfirmed) {
-          return;
-        }
-
-        let itemsBullet = [];
-        let itemsDetail = [];
-
-        for (const [name, qty] of Object.entries(selectedQuantities)) {
-          if (qty > 0) {
-            const product = allProducts.find(p => p.name === name);
-            const unitName = product?.unit || 'ชิ้น';
-            const price = product?.price || 0;
-    
-            itemsBullet.push(`• ${name} x ${qty} ${unitName}`);
-    
-            itemsDetail.push({
-              product_name: name,
-              quantity: Number(qty),
-              unit: unitName,
-              price: price,
-              subtotal: Number(qty) * price
-            });
-          }
-        }
-
-        const payload = {
-          employee_id: document.getElementById('employeeId').value.trim(),
-          full_name: document.getElementById('fullName').value.trim(),
-          department: document.getElementById('department').value.trim(),
-          order_items: itemsBullet.join('\n'),
-          items_detail: itemsDetail,
-          total_amount: total,
-          payment_date: payDate,
-          payment_time: payTime,
-          slip_image_url: compressedSlipBase64,
-          line_user_id: activeLineUserId
-        };
+        // 🔒 1. ล็อกทันทีตั้งแต่บรรทัดแรก ป้องกันการกดรัว
+        if (isSubmitting) return;
+        isSubmitting = true;
 
         const submitBtn = document.getElementById('submitBtn');
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<span>${t('submitting')}</span>`;
+        if (submitBtn) submitBtn.disabled = true;
+
+        let orderSubmittedSuccessfully = false;
 
         try {
+          if (checkDeadline()) return;
+
+          if (isLiffChecking) {
+            Swal.fire(t('swalErrorTitle'), t('swalLiffLoadingText'), 'info');
+            return;
+          }
+
+          if (!lineUserId && typeof liff !== 'undefined') {
+            await initLiff(false);
+          }
+
+          const activeLineUserId = (lineUserId || document.getElementById('lineUserId').value || '').trim();
+          if (!activeLineUserId) {
+            showLineLoginWarningCard(true);
+            await promptLineLoginAlert();
+            return;
+          }
+
+          const total = calculateTotal();
+          if (total === 0) {
+            Swal.fire(t('swalNoItemTitle'), t('swalNoItemText'), 'warning');
+            return;
+          }
+
+          const payDate = document.getElementById('payDate').value.trim();
+          const payTime = document.getElementById('payTime').value.trim();
+          if (!payDate || !payTime || !compressedSlipBase64) {
+            Swal.fire(t('swalIncompleteTitle'), t('swalIncompleteText'), 'warning');
+            return;
+          }
+
+          const confirmOrder = await Swal.fire({
+            icon: 'warning',
+            title: t('swalConfirmOrderTitle'),
+            html: `
+              <div class="text-left text-sm leading-relaxed space-y-2.5 mt-2">
+                <p class="font-bold text-rose-600 bg-rose-50 p-2.5 rounded-xl border border-rose-200">
+                  ${t('swalConfirmOrderSub')}
+                </p>
+                
+                <div class="bg-amber-50/90 p-3 rounded-xl border border-amber-200 text-xs text-slate-700 space-y-1.5">
+                  <p>${t('swalConfirmAdd')}</p>
+                  <p>${t('swalConfirmReduce')}</p>
+                </div>
+
+                <div class="text-center font-bold text-base text-slate-800 pt-1">
+                  ${t('swalConfirmTotal')} <span class="text-red-600 text-xl font-black">${total.toLocaleString()} ${t('currency')}</span>
+                </div>
+              </div>
+            `,
+            showCancelButton: true,
+            confirmButtonText: t('swalSubmitOrder'),
+            cancelButtonText: t('swalBackToCheck'),
+            confirmButtonColor: '#dc2626',
+            cancelButtonColor: '#64748b',
+            reverseButtons: true
+          });
+
+          if (!confirmOrder.isConfirmed) {
+            return;
+          }
+
+          let itemsBullet = [];
+          let itemsDetail = [];
+
+          for (const [name, qty] of Object.entries(selectedQuantities)) {
+            if (qty > 0) {
+              const product = allProducts.find(p => p.name === name);
+              const unitName = product?.unit || 'ชิ้น';
+              const price = product?.price || 0;
+
+              itemsBullet.push(`• ${name} x ${qty} ${unitName}`);
+
+              itemsDetail.push({
+                product_name: name,
+                quantity: Number(qty),
+                unit: unitName,
+                price: price,
+                subtotal: Number(qty) * price
+              });
+            }
+          }
+
+          const payload = {
+            employee_id: document.getElementById('employeeId').value.trim().toUpperCase(),
+            full_name: document.getElementById('fullName').value.trim(),
+            department: document.getElementById('department').value.trim().toUpperCase(),
+            order_items: itemsBullet.join('\n'),
+            items_detail: itemsDetail,
+            total_amount: total,
+            payment_date: payDate,
+            payment_time: payTime,
+            slip_image_url: compressedSlipBase64,
+            line_user_id: activeLineUserId
+          };
+
+          if (submitBtn) submitBtn.innerHTML = `<span>${t('submitting')}</span>`;
+
           const response = await fetch(N8N_WEBHOOK_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1432,7 +1441,13 @@
           const result = await response.json();
 
           if (response.ok && result.success) {
+            orderSubmittedSuccessfully = true; // 🔒 ส่งสำเร็จแล้ว จะไม่ปลดล็อกปุ่มกลับ
             clearCartStorage();
+            compressedSlipBase64 = "";
+            if (slipFileInput) slipFileInput.value = "";
+            const previewContainer = document.getElementById('slipPreviewContainer');
+            if (previewContainer) previewContainer.classList.add('hidden');
+
             await Swal.fire(t('swalSuccessTitle'), result.message, 'success');
             closeAppWindow();
           } else {
@@ -1441,8 +1456,14 @@
         } catch (err) {
           Swal.fire(t('swalConnErrorTitle'), t('swalConnErrorText'), 'error');
         } finally {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = `<span data-i18n="btnSubmit">${t('btnSubmit')}</span>`;
+          // ปลดล็อกปุ่มเฉพาะกรณียังส่งไม่สำเร็จ (เช่น กรอกไม่ครบ, กดยกเลิก Popup, หรือเน็ตหลุด)
+          if (!orderSubmittedSuccessfully) {
+            isSubmitting = false;
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.innerHTML = `<span data-i18n="btnSubmit">${t('btnSubmit')}</span>`;
+            }
+          }
         }
       });
     }
