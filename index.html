@@ -387,9 +387,9 @@
 
   <script>
     const LIFF_ID = "2011938038-bo6hoPh3";
+    const N8N_WEBHOOK_URL = 'https://n8n.srv1711182.hstgr.cloud/webhook/mtl2026-preoder';
     const PRODUCT_API_URL = "https://script.google.com/macros/s/AKfycbxRbDb1QzTHtrIJAyD68n5OBbuPz66FvDGPtSL3rviPU3mEO9_uanWZEWGjl4IOlV5j7g/exec";
-    const N8N_WEBHOOK_URL = PRODUCT_API_URL;
-
+    
     const DEADLINE_DATE = new Date('2026-12-20T00:00:00+07:00');
 
     const translations = {
@@ -1435,9 +1435,9 @@
 
           const response = await fetch(N8N_WEBHOOK_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload)
-          })
+          });
           
           const result = await response.json();
 
