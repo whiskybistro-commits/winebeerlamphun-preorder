@@ -38,6 +38,7 @@
       -moz-appearance: none;
       appearance: none;
       min-width: 0 !important;
+      min-height: 2.5rem;
     }
 
     .christmas-bg {
@@ -305,7 +306,7 @@
                     • กรณีต้องการ<strong class="text-rose-600 font-bold text-sm sm:text-base">เพิ่มรายการสินค้า:</strong> ให้ทำการสั่งพรีออเดอร์เพิ่มอีก 1 ออเดอร์
                   </p>
                   <p class="text-slate-700" data-i18n="warnReduceItem">
-                    • กรณีต้องการ<strong class="text-rose-600 font-bold text-sm sm:text-base">ลดรายการสินค้า:</strong> ให้ทำการ<span class="text-rose-600 font-bold underline">ยกเลิกพรีออเดอร์แรกเพื่อรับเงินคืนก่อน</span> แล้วจึงทำการสั่งพรีออเดอร์ใหม่อีกครั้ง
+                    • กรณีต้องการ<strong class="text-rose-600 font-bold text-sm sm:text-base">ลดรายการสินค้า:</strong> หลังการกดยืนยันสั่งพรีออเดอร์เรียบร้อยแล้ว ให้ทำการ<span class="text-rose-600 font-bold underline">ส่งคำขอยกเลิกพรีออเดอร์ที่ต้องการแก้ไข (ช่องทางไลน์) เพื่อรับเงินคืนก่อน</span> แล้วจึงทำการสั่งพรีออเดอร์ใหม่อีกครั้ง
                   </p>
                 </div>
               </div>
@@ -366,6 +367,12 @@
             <label class="block text-xs font-medium text-slate-600 mb-1" data-i18n="labelSlipFile">แนบภาพสลิปโอนเงิน (PNG, JPG) *</label>
             <input type="file" id="slipFile" accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-red-50 file:text-red-700 hover:file:bg-red-100 cursor-pointer">
             
+            <!-- แจ้งสถานะขณะประมวลผลรูปสลิป -->
+            <div id="slipProcessingIndicator" class="hidden mt-3 flex items-center justify-center gap-2 text-xs text-slate-600 bg-slate-100 p-2.5 rounded-xl border border-slate-200">
+              <span class="inline-block animate-spin">⏳</span>
+              <span data-i18n="slipProcessing">กำลังประมวลผลภาพสลิป กรุณารอสักครู่...</span>
+            </div>
+
             <div id="slipPreviewContainer" class="hidden mt-4 text-center bg-slate-50 p-3 rounded-2xl border border-slate-200">
               <p class="text-xs text-slate-500 mb-2 font-medium" data-i18n="slipPreviewTitle">ตัวอย่างสลิปที่แนบ:</p>
               <img id="slipPreview" src="" alt="Slip Preview" class="max-h-72 sm:max-h-80 w-auto mx-auto rounded-xl border border-slate-200 shadow-md object-contain">
@@ -445,6 +452,7 @@
         labelPayDate: "วันที่โอน *",
         labelPayTime: "เวลาที่โอน *",
         labelSlipFile: "แนบภาพสลิปโอนเงิน (PNG, JPG) *",
+        slipProcessing: "กำลังประมวลผลภาพสลิป กรุณารอสักครู่...",
         slipPreviewTitle: "ตัวอย่างสลิปที่แนบ:",
         btnSubmit: "🎄 ยืนยันการสั่งจอง",
         submitting: "กำลังส่งข้อมูล กรุณารอสักครู่...",
@@ -461,6 +469,11 @@
         swalNoItemText: "กรุณาเลือกสินค้าอย่างน้อย 1 รายการก่อนค่ะ",
         swalIncompleteTitle: "ข้อมูลไม่ครบถ้วน",
         swalIncompleteText: "กรุณาระบุวัน-เวลา และแนบสลิปการโอนเงินให้ครบถ้วนค่ะ",
+        swalMissingPayDate: "กรุณาระบุ \"วันที่โอน\" ให้เรียบร้อยค่ะ",
+        swalMissingPayTime: "กรุณาระบุ \"เวลาที่โอน\" ให้เรียบร้อยค่ะ",
+        swalMissingSlip: "กรุณาแนบภาพสลิปโอนเงินให้เรียบร้อยค่ะ (ต้องเห็นภาพตัวอย่างสลิปขึ้นก่อนกดส่ง)",
+        swalSlipInvalidTitle: "ไฟล์ภาพสลิปไม่รองรับ",
+        swalSlipInvalidText: "ไม่สามารถอ่านไฟล์ภาพนี้ได้ (เช่น ไฟล์ HEIC หรือ PDF) กรุณาใช้ไฟล์ JPG/PNG หรือแคปหน้าจอสลิปแล้วแนบใหม่อีกครั้งค่ะ",
         swalDeptIncompleteText: "กรุณากรอกรหัสแผนกต่อจาก MT ให้ครบถ้วนค่ะ (ตัวอย่าง: MT1713)",
         swalConfirmOrderTitle: "กรุณาตรวจสอบรายการสินค้าและยอดชำระของท่าน",
         swalConfirmOrderSub: "⚠️ เมื่อดำเนินการชำระเงินเรียบร้อยแล้ว จะไม่สามารถแก้ไขรายการได้",
@@ -530,6 +543,7 @@
         labelPayDate: "Transfer Date *",
         labelPayTime: "Transfer Time *",
         labelSlipFile: "Upload Payment Slip (PNG, JPG) *",
+        slipProcessing: "Processing slip image, please wait...",
         slipPreviewTitle: "Slip Preview:",
         btnSubmit: "🎄 Confirm Pre-order",
         submitting: "Sending data, please wait a moment...",
@@ -546,6 +560,11 @@
         swalNoItemText: "Please select at least 1 item before proceeding.",
         swalIncompleteTitle: "Incomplete Information",
         swalIncompleteText: "Please provide payment date/time and attach your payment slip.",
+        swalMissingPayDate: "Please select the \"Transfer Date\".",
+        swalMissingPayTime: "Please select the \"Transfer Time\".",
+        swalMissingSlip: "Please attach your payment slip image (wait until the slip preview appears).",
+        swalSlipInvalidTitle: "Unsupported Slip Image",
+        swalSlipInvalidText: "Could not read this image file (e.g. HEIC or PDF). Please use JPG/PNG or take a screenshot of your slip and upload again.",
         swalDeptIncompleteText: "Please complete your Section Code after MT (e.g. MT1713).",
         swalConfirmOrderTitle: "Please review your order and total amount",
         swalConfirmOrderSub: "⚠️ Once submitted, changes cannot be made directly.",
@@ -615,6 +634,7 @@
         labelPayDate: "お振込日 *",
         labelPayTime: "お振込時刻 *",
         labelSlipFile: "振込受領証の添付 (PNG, JPG) *",
+        slipProcessing: "スリップ画像を処理中です。お待ちください...",
         slipPreviewTitle: "添付スリップのプレビュー:",
         btnSubmit: "🎄 予約を確定する",
         submitting: "送信中。しばらくお待ちください。",
@@ -631,6 +651,11 @@
         swalNoItemText: "1点以上の商品を選択してください。",
         swalIncompleteTitle: "入力内容に不備があります",
         swalIncompleteText: "お振込の日時を入力し、振込証明スリップを添付してください。",
+        swalMissingPayDate: "「お振込日」を選択してください。",
+        swalMissingPayTime: "「お振込時刻」を選択してください。",
+        swalMissingSlip: "お振込み明細（スリップ）の画像を添付してください（プレビューが表示されてから送信してください）。",
+        swalSlipInvalidTitle: "非対応の画像ファイルです",
+        swalSlipInvalidText: "この画像ファイルを読み込めませんでした（HEICやPDFなど）。JPG/PNG形式を使用するか、スクリーンショットを撮って再度添付してください。",
         swalDeptIncompleteText: "MTの後に部署コードを入力してください（例: MT1713）。",
         swalConfirmOrderTitle: "注文内容とお支払い金額をご確認ください",
         swalConfirmOrderSub: "⚠️ 送信後、注文内容の変更は行えません。",
@@ -657,6 +682,9 @@
     let currentCategory = "ทั้งหมด";
     let selectedQuantities = {};
     let compressedSlipBase64 = "";
+    let isProcessingSlip = false;
+    let slipProcessingPromise = null;
+    let slipLoadFailed = false;
     let isPreorderClosed = false;
     let isLiffChecking = true;
     let isLiffInitialized = false;
@@ -1321,22 +1349,11 @@
       return total;
     }
 
-    const slipFileInput = document.getElementById('slipFile');
-    if (slipFileInput) {
-      slipFileInput.addEventListener('change', function(e) {
-        const file = e.target.files[0];
-        const previewContainer = document.getElementById('slipPreviewContainer');
-        const slipPreview = document.getElementById('slipPreview');
-        if (!file) {
-          compressedSlipBase64 = "";
-          if (previewContainer) previewContainer.classList.add('hidden');
-          return;
-        }
-
-        const reader = new FileReader();
-        reader.onload = function(event) {
-          const img = new Image();
-          img.onload = function() {
+    function compressImageFromSrc(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = function() {
+          try {
             const canvas = document.createElement('canvas');
             let width = img.width, height = img.height;
             const maxDim = 800;
@@ -1351,14 +1368,96 @@
             }
             canvas.width = width;
             canvas.height = height;
-            canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-            compressedSlipBase64 = canvas.toDataURL('image/jpeg', 0.7);
+            const ctx = canvas.getContext('2d');
+            if (!ctx) {
+              reject(new Error('Canvas context unavailable'));
+              return;
+            }
+            ctx.drawImage(img, 0, 0, width, height);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.7);
+            if (!dataUrl || dataUrl.length < 50) {
+              reject(new Error('Empty canvas output'));
+              return;
+            }
+            resolve(dataUrl);
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.onerror = function() {
+          reject(new Error('Image load failed'));
+        };
+        img.src = src;
+      });
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => resolve(ev.target.result);
+        reader.onerror = () => reject(new Error('FileReader failed'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const slipFileInput = document.getElementById('slipFile');
+    if (slipFileInput) {
+      slipFileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        const previewContainer = document.getElementById('slipPreviewContainer');
+        const slipPreview = document.getElementById('slipPreview');
+        const processingIndicator = document.getElementById('slipProcessingIndicator');
+
+        compressedSlipBase64 = "";
+        slipLoadFailed = false;
+
+        if (!file) {
+          isProcessingSlip = false;
+          slipProcessingPromise = null;
+          if (processingIndicator) processingIndicator.classList.add('hidden');
+          if (previewContainer) previewContainer.classList.add('hidden');
+          return;
+        }
+
+        isProcessingSlip = true;
+        if (previewContainer) previewContainer.classList.add('hidden');
+        if (processingIndicator) processingIndicator.classList.remove('hidden');
+
+        slipProcessingPromise = (async () => {
+          let objectUrl = null;
+          try {
+            let compressed = "";
+            if (typeof URL !== 'undefined' && typeof URL.createObjectURL === 'function') {
+              objectUrl = URL.createObjectURL(file);
+              try {
+                compressed = await compressImageFromSrc(objectUrl);
+              } catch (blobErr) {
+                const dataUrl = await readFileAsDataURL(file);
+                compressed = await compressImageFromSrc(dataUrl);
+              }
+            } else {
+              const dataUrl = await readFileAsDataURL(file);
+              compressed = await compressImageFromSrc(dataUrl);
+            }
+
+            compressedSlipBase64 = compressed;
             if (slipPreview) slipPreview.src = compressedSlipBase64;
             if (previewContainer) previewContainer.classList.remove('hidden');
-          };
-          img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
+          } catch (err) {
+            console.error("Slip image processing error:", err);
+            slipLoadFailed = true;
+            compressedSlipBase64 = "";
+            slipFileInput.value = "";
+            if (previewContainer) previewContainer.classList.add('hidden');
+            Swal.fire(t('swalSlipInvalidTitle'), t('swalSlipInvalidText'), 'warning');
+          } finally {
+            if (objectUrl) {
+              try { URL.revokeObjectURL(objectUrl); } catch (revokeErr) {}
+            }
+            isProcessingSlip = false;
+            if (processingIndicator) processingIndicator.classList.add('hidden');
+          }
+        })();
       });
     }
 
@@ -1411,10 +1510,33 @@
             return;
           }
 
-          const payDate = document.getElementById('payDate').value.trim();
-          const payTime = document.getElementById('payTime').value.trim();
-          if (!payDate || !payTime || !compressedSlipBase64) {
-            Swal.fire(t('swalIncompleteTitle'), t('swalIncompleteText'), 'warning');
+          const payDateEl = document.getElementById('payDate');
+          const payTimeEl = document.getElementById('payTime');
+          const payDate = payDateEl ? payDateEl.value.trim() : '';
+          const payTime = payTimeEl ? payTimeEl.value.trim() : '';
+
+          if (!payDate) {
+            await Swal.fire(t('swalIncompleteTitle'), t('swalMissingPayDate'), 'warning');
+            if (payDateEl) payDateEl.focus();
+            return;
+          }
+
+          if (!payTime) {
+            await Swal.fire(t('swalIncompleteTitle'), t('swalMissingPayTime'), 'warning');
+            if (payTimeEl) payTimeEl.focus();
+            return;
+          }
+
+          // รอให้การบีบอัดรูปสลิปเสร็จสิ้นหากลูกค้ากดส่งเร็วเกินไป
+          if (isProcessingSlip && slipProcessingPromise) {
+            await slipProcessingPromise;
+          }
+
+          if (!compressedSlipBase64) {
+            if (!slipLoadFailed) {
+              await Swal.fire(t('swalIncompleteTitle'), t('swalMissingSlip'), 'warning');
+            }
+            if (slipFileInput) slipFileInput.focus();
             return;
           }
 
